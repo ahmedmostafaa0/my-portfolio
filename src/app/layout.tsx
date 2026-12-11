@@ -20,7 +20,7 @@ import { profile, tickerItems } from "@/content/portfolio";
 // --font-* variables are defined in globals.css :root.
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ahmed-mostafa-portfolio.vercel.app"),
+  metadataBase: new URL("https://ahmed-mostafa-portfolio-site.vercel.app"),
   title: {
     default: "Ahmed Mostafa — Case File №001 · Full-Stack Developer",
     template: "%s · Ahmed Mostafa",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ahmed-mostafa-portfolio.vercel.app",
+    url: "https://ahmed-mostafa-portfolio-site.vercel.app",
     siteName: "Ahmed Mostafa — Case File №001",
     title: "Ahmed Mostafa — Full-Stack Developer · Case File №001",
     description:
