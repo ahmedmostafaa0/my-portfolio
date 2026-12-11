@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Self-hosted font families (Fontsource CSS imported in layout.tsx) */
+:root {
+  --font-archivo: "Archivo Black";
+  --font-grotesk: "Space Grotesk";
+  --font-jetbrains: "JetBrains Mono";
+  --font-caveat: "Caveat";
+}
+
 /*
  * Case File No.001 design system (Tailwind v4 theme tokens).
  * Paper-and-ink evidence board: flat surfaces, hard offset shadows,

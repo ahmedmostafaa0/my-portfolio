@@ -1,40 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Space_Grotesk, JetBrains_Mono, Caveat } from "next/font/google";
 import type { ReactNode } from "react";
+// Self-hosted fonts (Fontsource): no build-time fetch to Google Fonts,
+// which fails intermittently in CI/Vercel builders. Latin subsets only.
+import "@fontsource/archivo-black/latin-400.css";
+import "@fontsource/space-grotesk/latin-400.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/space-grotesk/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/caveat/latin-600.css";
+import "@fontsource/caveat/latin-700.css";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Marquee } from "@/components/marquee";
 import { LayerProvider } from "@/components/layer-context";
 import { profile, tickerItems } from "@/content/portfolio";
 
-const archivo = Archivo_Black({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-caveat",
-  display: "swap",
-});
+// Font family names come from the Fontsource CSS above; the matching
+// --font-* variables are defined in globals.css :root.
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-site-ahmeds-projects-4ba2076a.vercel.app"),
+  metadataBase: new URL("https://ahmed-mostafa-portfolio.vercel.app"),
   title: {
     default: "Ahmed Mostafa — Case File №001 · Full-Stack Developer",
     template: "%s · Ahmed Mostafa",
@@ -60,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portfolio-site-ahmeds-projects-4ba2076a.vercel.app",
+    url: "https://ahmed-mostafa-portfolio.vercel.app",
     siteName: "Ahmed Mostafa — Case File №001",
     title: "Ahmed Mostafa — Full-Stack Developer · Case File №001",
     description:
@@ -83,7 +69,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${grotesk.variable} ${jetbrains.variable} ${caveat.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased" suppressHydrationWarning={true}>
         <a
           href="#exhibits"
