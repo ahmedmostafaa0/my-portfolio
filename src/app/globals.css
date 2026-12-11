@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+ * Case File No.001 design system (Tailwind v4 theme tokens).
+ * Paper-and-ink evidence board: flat surfaces, hard offset shadows,
+ * rubber stamps, Mono labels. No gradients/glass as decoration.
+ */
+@theme {
+  --color-paper: #f4efe3;
+  --color-paper2: #ede5d3;
+  --color-card: #fffdf6;
+  --color-ink: #16130e;
+  --color-ink-soft: #3e392c;
+  --color-ink-faint: #4a4436;
+  --color-case-red: #c62f08;
+  --color-case-red-bright: #ff4d1c;
+  --color-case-blue: #1d39c4;
+  --color-case-yellow: #ffe45c;
+  --color-case-green: #1e7b34;
+  --color-case-cream: #fff7ea;
+
+  --font-display: var(--font-archivo), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  --shadow-hard-sm: 4px 4px 0 0 #16130e;
+  --shadow-hard: 6px 6px 0 0 #16130e;
+  --shadow-hard-md: 8px 8px 0 0 #16130e;
+  --shadow-hard-lg: 10px 10px 0 0 #16130e;
+  --shadow-hard-red: 10px 10px 0 0 #c62f08;
+  --shadow-hard-yellow: 6px 6px 0 0 #ffe45c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgba(22, 19, 14, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 19, 14, 0.055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-case-yellow);
+  color: var(--color-ink);
+}
+
+/* Outlined display type */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--color-ink);
+}
+.text-outline-paper {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--color-case-yellow);
+}
+.text-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(244, 239, 227, 0.9);
+}
+
+/* Marker highlight, as used in the CV content (**bold** markers) */
+.hl {
+  box-shadow: inset 0 -0.55em 0 var(--color-case-yellow);
+  padding: 0 2px;
+}
+
+/* Exhibit art colourways */
+.art-blue {
+  background-color: var(--color-case-blue);
+}
+.art-green {
+  background-color: var(--color-case-green);
+}
+.art-red {
+  background-color: var(--color-case-red);
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+/* GSAP reveal initial state — applied by JS only, so no-JS/reduced-motion
+   users always see content. */
+.gsap-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .gsap-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
