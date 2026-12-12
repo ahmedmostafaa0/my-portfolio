@@ -1,10 +1,8 @@
 # Case File №001 — Ahmed Mostafa's Portfolio
 
 A portfolio built like an evidence board: every claim links to a live demo or public source code.
-All copy is drawn from the CV (`D:\cv\Ahmed_Mostafa.tex`, the source the PDF was generated from) —
-no invented metrics, employers or dates.
 
-**Live site:** https://portfolio-site-ahmeds-projects-4ba2076a.vercel.app
+**Live site:** https://ahmed-mostafa-portfolio-site.vercel.app/
 
 ## Stack
 
